@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cowrywise Run Club — The Long Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Cowrywise Brand Colours - from brand guidelines */
+    --cw-blue:        #0066F5;
+    --cw-blue-t1:     #207CF4;
+    --cw-blue-t2:     #81BFF2;
+    --cw-blue-t3:     #BCE5F7;
+    --cw-blue-t4:     #E1F6FF;
+    --cw-electric:    #0029EB;
+    --cw-sky:         #5AC8FA;
+    --cw-sky-t4:      #E6FAFF;
+    --cw-green:       #58CC58;
+    --cw-green-t4:    #ECFBEC;
+    --cw-yellow:      #FFD800;
+    --cw-yellow-t4:   #FFFAE6;
+    --cw-orange:      #F48C0F;
+    --cw-grey:        #5B5B5B;
+    --cw-grey-t3:     #E8E8E8;
+    --cw-grey-t4:     #F7F7F7;
+    --cw-light-grey:  #DDDDDD;
+    --white:          #FFFFFF;
+    --black:          #0A0A0A;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── GUILLOCHE PATTERN SVG background ─── */
+  .guilloche-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--cw-blue) 0px,
+      var(--cw-blue) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--cw-blue) 0px,
+      var(--cw-blue) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+    pointer-events: none;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 88vh;
+    background: var(--cw-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 6vw 4rem;
+    overflow: hidden;
+  }
+
+  /* CW Curved guilloche overlay — top right decorative */
+  .hero-pattern {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 420px;
+    height: 420px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* Bottom left soft glow */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 360px;
+    height: 360px;
+    background: var(--cw-electric);
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.35em 1em;
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--cw-yellow);
+    border-radius: 50%;
+    display: inline-block;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity:1; }
+    50% { opacity:0.2; }
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 7.5vw, 6rem);
+    font-weight: 800;
+    line-height: 1.04;
+    color: var(--white);
+    max-width: 860px;
+    margin-bottom: 1.8rem;
+    position: relative;
+    z-index: 2;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title .highlight {
+    color: var(--cw-yellow);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-weight: 400;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta .pill {
+    background: rgba(255,255,255,0.1);
+    padding: 0.3em 0.9em;
+    border-radius: 100px;
+    color: var(--white);
+  }
+
+  /* ─── ARTICLE BODY ─── */
+  .article {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 5.5rem 5vw 7rem;
+  }
+
+  .drop-cap::first-letter {
+    font-size: 5.2rem;
+    font-weight: 800;
+    line-height: 0.72;
+    float: left;
+    margin-right: 0.1em;
+    margin-top: 0.08em;
+    color: var(--cw-blue);
+  }
+
+  .article p {
+    font-size: 1.08rem;
+    margin-bottom: 1.8rem;
+    color: #2a2a2a;
+    line-height: 1.8;
+  }
+
+  .article p strong {
+    color: var(--cw-blue);
+    font-weight: 700;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    border-left: 4px solid var(--cw-blue);
+    margin: 3rem 0;
+    padding: 0.8rem 0 0.8rem 2rem;
+    background: var(--cw-blue-t4);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .pull-quote p {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    color: var(--cw-blue) !important;
+    margin: 0 !important;
+    font-style: italic;
+  }
+
+  /* ─── STAT STRIP ─── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid var(--cw-blue);
+    border-radius: 8px;
+    margin: 3.5rem 0;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    background: var(--cw-blue);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .stat-item:nth-child(2) {
+    background: var(--cw-electric);
+    border-left: 1px solid rgba(255,255,255,0.15);
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .stat-item:nth-child(3) {
+    background: var(--cw-blue-t1);
+  }
+
+  /* Subtle guilloche texture on stat strip */
+  .stat-item::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    opacity:0.08;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0, #fff 1px,
+      transparent 1px, transparent 10px
+    );
+    pointer-events:none;
+  }
+
+  .stat-num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+    position: relative;
+    z-index:1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    display: block;
+    font-weight: 600;
+    position: relative;
+    z-index:1;
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cw-light-grey);
+  }
+
+  .divider-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--cw-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+
+  /* ─── CTA BLOCK ─── */
+  .cta-block {
+    background: var(--cw-blue);
+    border-radius: 10px;
+    padding: 2.5rem 2.5rem;
+    margin-top: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    opacity:0.07;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #fff 0, #fff 1px,
+      transparent 1px, transparent 14px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      #fff 0, #fff 1px,
+      transparent 1px, transparent 14px
+    );
+    pointer-events:none;
+  }
+
+  .cta-block h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+    position: relative;
+    z-index:1;
+    letter-spacing: -0.01em;
+  }
+
+  .cta-block p {
+    font-size: 0.97rem;
+    color: rgba(255,255,255,0.75);
+    margin: 0 !important;
+    position: relative;
+    z-index:1;
+  }
+
+  .cta-block p strong {
+    color: var(--cw-yellow) !important;
+    font-weight: 700;
+  }
+
+  /* ─── BRAND BADGE ─── */
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--cw-blue-t4);
+    border: 1.5px solid var(--cw-blue-t2);
+    border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cw-blue);
+  }
+
+  .brand-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--cw-blue);
+    border-radius: 50%;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--cw-blue);
+    padding: 2.5rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    opacity:0.05;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0, #fff 1px,
+      transparent 1px, transparent 10px
+    );
+    pointer-events:none;
+  }
+
+  footer .brand {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: none;
+    position: relative;
+    z-index:1;
+  }
+
+  footer .right {
+    position: relative;
+    z-index:1;
+  }
+
+  /* ─── COWRYWISE LOGO SVG ─── */
+  .logo-svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+  }
+
+  /* Fade-in on load */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.5s ease forwards; }
+  .hero-title { animation: fadeUp 0.65s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.65s 0.2s ease both; }
+  .hero-meta { animation: fadeUp 0.65s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+
+  <!-- Guilloche pattern circle — top right -->
+  <svg class="hero-pattern" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="210" cy="210" r="200" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="170" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="140" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="110" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="80" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="50" stroke="white" stroke-width="1.2"/>
+    <circle cx="210" cy="210" r="22" stroke="white" stroke-width="1.2"/>
+    <line x1="10" y1="210" x2="410" y2="210" stroke="white" stroke-width="0.8"/>
+    <line x1="210" y1="10" x2="210" y2="410" stroke="white" stroke-width="0.8"/>
+    <line x1="68" y1="68" x2="352" y2="352" stroke="white" stroke-width="0.6"/>
+    <line x1="352" y1="68" x2="68" y2="352" stroke="white" stroke-width="0.6"/>
+  </svg>
+
+  <div class="hero-tag">Cowrywise Run Club · Vol. 01</div>
+
+  <h1 class="hero-title">
+    The Long Game.<br>
+    On <span class="highlight">Roads</span> &amp; in Life.
+  </h1>
+
+  <p class="hero-sub">12 weeks in. Still going. Here's what running has quietly been teaching us — one Saturday at a time.</p>
+
+  <div class="hero-meta">
+    <span>Started <span class="pill">March 2025</span></span>
+    <span>Week <span class="pill">12</span></span>
+    <span class="pill">Cowrywise HQ · Lagos</span>
+  </div>
+
+</section>
+
+<!-- ── ARTICLE ── -->
+<article class="article">
+
+  <p class="drop-cap">There is a story about a farmer in ancient China. Every morning before the sun was fully awake, he would walk the same narrow path between his house and his field — not because something urgent was waiting for him, but because the walk itself was the ritual. His neighbours thought he was odd. He thought they were missing the point. Years later, when the harvest came and he had more than most, they asked him his secret. He smiled. <strong>"I just kept walking the path."</strong></p>
+
+  <p>We started our run club in March — quietly, without a big announcement or a finish line in sight. Just a few of us at Company HQ, 6:30 on a Saturday morning, deciding that we wanted to feel something different before the week caught up with us again.</p>
+
+  <div class="pull-quote">
+    <p>"We weren't running from anything. We were running toward something we didn't quite have words for yet."</p>
+  </div>
+
+  <p>Twelve weeks later, here we are. And if you've never experienced a runner's high, let us describe it to you — not the scientific version, not the Instagram version — the real one. It's the moment about 20 minutes in when the weight you carried into the run — the Slack notifications, the quarter targets, the mental tabs you forgot to close — starts to lift. Not disappear. <strong>Lift.</strong> Like your body decided, for once, that it didn't need to carry everything at the same time.</p>
+
+  <p>That's what we've been chasing. Not pace. Not distance. That lightness.</p>
+
+  <div class="stat-strip">
+    <div class="stat-item">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Weeks Running</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">6:30</span>
+      <span class="stat-label">Every Saturday</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Crew. Always.</span>
+    </div>
+  </div>
+
+  <p>There's a boy — a real story — whose brother ran a marathon on his behalf because his legs couldn't carry him. His brother crossed that finish line in tears, not because it was hard, but because <strong>running, it turns out, is one of the most human things you can do.</strong> It asks nothing of your job title, your portfolio, or your performance review. It just asks — are you here? Are you moving?</p>
+
+  <p>At Cowrywise, we talk a lot about the long game. About building wealth gradually, intentionally — not chasing the sprint, but trusting the compound effect over time. Running, we've realised, is the same thing in motion. You don't run 5K on Week 1 and feel it. But by Week 12? Your body has quietly been becoming something it wasn't before. <strong>Small steps. Consistent mornings. Surprising results.</strong></p>
+
+  <div class="divider">
+    <div class="divider-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <p>Last week, some of our crew linked up with the Nitrify Run Club in Ikoyi and ran through the streets with strangers who became, for 45 minutes, exactly the right kind of people to be around. This week we come back home — same route, better lungs, and music this time.</p>
+
+  <p>We're not here to sell you the discipline of running or the science of endorphins. We're here to tell you — there's a version of Saturday morning that makes the rest of the week quieter. And you've been working hard enough to deserve that kind of quiet.</p>
+
+  <p>The path is the same one every week. We just keep walking it. 🫶</p>
+
+  <div class="brand-badge">
+    <span class="dot"></span>
+    Making money make sense — and mornings worth waking up for.
+  </div>
+
+  <div class="cta-block">
+    <h3>Join us this Saturday 🏃</h3>
+    <p><strong>6:30am · Company HQ</strong> — Easy run. Good music. Even better company.<br>React if you're coming — let's see who's showing up for themselves this week.</p>
+  </div>
+
+</article>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="brand">
+    <!-- Cowrywise logomark circle reference -->
+    <svg class="logo-svg" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="11" cy="11" r="10" stroke="white" stroke-width="1.5"/>
+      <circle cx="11" cy="11" r="6.5" stroke="white" stroke-width="1.5"/>
+      <circle cx="11" cy="11" r="3" stroke="white" stroke-width="1.5"/>
+    </svg>
+    cowrywise run club
+  </div>
+  <div class="right">Stay Active · Keep Running · Stay Healthy · Est. March 2025</div>
+</footer>
+
+</body>
+</html>
